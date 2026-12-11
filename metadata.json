@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Frame",
+  "description": "Architectural interior portrait visualizer with AI wall perspective analysis, automatic old-frame removal, and full-resolution PNG export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
