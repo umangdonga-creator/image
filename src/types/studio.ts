@@ -1,5 +1,7 @@
 export type RatioMode = "3:4" | "4:3";
 
+export type MatColor = "white" | "black";
+
 export type CameraDistance = "close-up" | "medium" | "wide-angle";
 
 export type WallScenario = "existing-frame" | "blank-wall";
@@ -9,6 +11,11 @@ export interface BoundingBox1000 {
   xmin: number;
   ymax: number;
   xmax: number;
+}
+
+export interface Point1000 {
+  x: number;
+  y: number;
 }
 
 export interface LightingParams {
@@ -21,13 +28,18 @@ export interface LightingParams {
   glassReflection: number;
 }
 
+export interface WallPaintAdjustment {
+  targetHex: string;
+  strength: number;
+  brightnessScale: number;
+}
+
 export interface RoomAnalysis {
   scenario: WallScenario;
   existingFrameBox: BoundingBox1000 | null;
-  targetCenter: {
-    x: number;
-    y: number;
-  };
+  targetCenter: Point1000;
+  wallPolygon: Point1000[];
+  wallSeedPoints: Point1000[];
   perspectiveYaw: number;
   perspectivePitch: number;
   rotationDeg: number;
@@ -35,12 +47,16 @@ export interface RoomAnalysis {
   cameraDistance: CameraDistance;
   lighting: LightingParams;
   wallSurfaceNote: string;
+  lightSourceDescription?: string;
+  surroundingsDescription?: string;
 }
 
 export interface FrameSettings {
   ratio: RatioMode;
   sizeIndex: number;
   frameThicknessInches: number;
+  matWidthInches: number;
+  matColor: MatColor;
   zoomPercent: number;
   offsetX: number;
   offsetY: number;
@@ -49,6 +65,8 @@ export interface FrameSettings {
   rotationDeg: number;
   lighting: LightingParams;
   inpaintPadExpand: number;
+  wallPaint: WallPaintAdjustment | null;
+  frameColorHex: string | null;
 }
 
 export interface SizePreset {
